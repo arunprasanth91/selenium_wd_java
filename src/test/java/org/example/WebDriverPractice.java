@@ -11,14 +11,13 @@ import org.testng.Assert;
 import java.io.File;
 import java.io.IOException;
 import java.net.HttpURLConnection;
-import java.net.MalformedURLException;
-import java.net.ProtocolException;
 import java.net.URL;
-import java.sql.Connection;
 import java.time.Duration;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import org.openqa.selenium.support.locators.RelativeLocator.*;
+import static org.openqa.selenium.support.locators.RelativeLocator.with;
 
 public class WebDriverPractice {
 
@@ -36,7 +35,11 @@ public class WebDriverPractice {
         //Assert.assertTrue(handleGrids(driver));
         //handling_autoSuggestDropDown(driver);
        // handlingHTTPSCertifications();
-        getBrokenLink(driver);
+     //   getBrokenLink(driver);
+       //  relativeLocators(driver);
+      //  invokingMultipleTabWindow(driver);
+    //    captureWebElementScreenshot(driver);
+        getDimensionsOfWebElement(driver);
     }
 
     public static void loginLogout(WebDriver driver) {
@@ -208,6 +211,92 @@ public class WebDriverPractice {
             }
         } catch (IOException e) {
             throw new RuntimeException(e);
+        } finally {
+            driver.quit();
+        }
+    }
+    // Selenium 4 features
+    public static void relativeLocators(WebDriver driver) {
+        try{
+            // Relative locators - only supports tag name
+            driver.get("https://rahulshettyacademy.com/angularpractice/");
+            // with above
+            WebElement nameEditBox = driver.findElement(By.cssSelector("[name='name']"));
+            String label = driver.findElement(with(By.tagName("label")).above(nameEditBox)).getText();
+            System.out.println("Label text is : "+label);
+            // with below
+            WebElement dobLabel = driver.findElement(By.cssSelector("[for='dateofBirth']"));
+            driver.findElement(with(By.tagName("input")).below(dobLabel)).submit();
+            WebDriverWait explicitWait = new WebDriverWait(driver,Duration.ofSeconds(3));
+            WebElement alertMessage  = explicitWait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("[class*='alert-success']")));
+            System.out.println(alertMessage.getText());
+            // with left
+            WebElement iceCreamTextLabel = driver.findElement(By.cssSelector("[for='exampleCheck1']"));
+            driver.findElement(with(By.tagName("input")).toLeftOf(iceCreamTextLabel)).click();
+            System.out.println("Is iceCreamTextLabel is checked? "+driver.findElement(with(By.tagName("input")).toLeftOf(iceCreamTextLabel)).isSelected());
+            // with right
+            WebElement employedLabel = driver.findElement(By.cssSelector("#inlineRadio2"));
+            System.out.println("Employment status text returned is: " +driver.findElement(with(By.tagName("label")).toRightOf(employedLabel)).getText());
+        }catch (WebDriverException wd){
+            wd.printStackTrace();
+        }finally {
+            driver.quit();
+        }
+
+    }
+
+    public static void invokingMultipleTabWindow(WebDriver driver) {
+        try{
+            driver.get("https://rahulshettyacademy.com/angularpractice/");
+            String angularWindow = driver.getWindowHandle();
+            // for new window we can use WindowType.WINDOW;
+            driver.switchTo().newWindow(WindowType.TAB);
+            driver.get("https://rahulshettyacademy.com/");
+            String courseText = driver.findElements(By.cssSelector("[href*='get-access-to-all-courses']")).get(1).getText();
+            System.out.println(courseText);
+            driver.switchTo().window(angularWindow);
+            driver.findElement(By.cssSelector("[name='name']")).sendKeys(courseText);
+            Thread.sleep(3000);
+        }catch (InterruptedException | WebDriverException wd){
+            wd.printStackTrace();
+        }finally {
+            driver.quit();
+        }
+    }
+
+    public static void captureWebElementScreenshot(WebDriver driver) {
+        try{
+            driver.get("https://rahulshettyacademy.com/angularpractice/");
+            String angularWindow = driver.getWindowHandle();
+            // for new window we can use WindowType.WINDOW;
+            driver.switchTo().newWindow(WindowType.TAB);
+            driver.get("https://rahulshettyacademy.com/");
+            String courseText = driver.findElements(By.cssSelector("[href*='get-access-to-all-courses']")).get(1).getText();
+            System.out.println(courseText);
+            driver.switchTo().window(angularWindow);
+            WebElement nameField = driver.findElement(By.cssSelector("[name='name']"));
+            nameField.sendKeys(courseText);
+            File screencapture = nameField.getScreenshotAs(OutputType.FILE);
+            Files.copy(screencapture, new File(System.getProperty("user.dir")+File.separator+"name_element_screenshot.png"));
+            Thread.sleep(1000);
+        }catch (InterruptedException | WebDriverException wd){
+            wd.printStackTrace();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        } finally {
+            driver.quit();
+        }
+    }
+
+    public static void getDimensionsOfWebElement(WebDriver driver) {
+        try{
+            driver.get("https://rahulshettyacademy.com/angularpractice/");
+            WebElement nameField = driver.findElement(By.cssSelector("[name='name']"));
+            System.out.println("height of name field: "+nameField.getRect().getHeight());
+            System.out.println("width of name field: "+nameField.getRect().getWidth());
+            Thread.sleep(1000);
+        }catch (InterruptedException | WebDriverException wd){
+            wd.printStackTrace();
         } finally {
             driver.quit();
         }
