@@ -1,4 +1,4 @@
-package org.example;
+package org.ecommerce;
 
 import org.openqa.selenium.*;
 import org.openqa.selenium.chrome.ChromeDriver;

@@ -1,4 +1,4 @@
-package org.example;
+package org.ecommerce;
 
 import com.google.common.io.Files;
 import org.openqa.selenium.*;
@@ -16,7 +16,7 @@ import java.time.Duration;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
-import org.openqa.selenium.support.locators.RelativeLocator.*;
+
 import static org.openqa.selenium.support.locators.RelativeLocator.with;
 
 public class WebDriverPractice {
