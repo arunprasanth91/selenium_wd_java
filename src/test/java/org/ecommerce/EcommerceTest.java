@@ -16,11 +16,11 @@ import java.util.List;
 import java.util.Map;
 
 public class EcommerceTest {
-    WebDriverInstance driverInstance;
+    WebDriverInstance webDriverInstance;
 
     @BeforeClass(alwaysRun = true)
     public void invokeDriverInstance() {
-        driverInstance = new WebDriverInstance();
+        webDriverInstance = WebDriverInstance.returnWebDriverInstance("chrome");
     }
 
     @Test(enabled = false)
@@ -30,7 +30,7 @@ public class EcommerceTest {
 
     @Test(priority = 1, groups = "E2EScenario")
     public void verifyLoginOperation() {
-        LoginPage loginPage = new LoginPage(driverInstance.getDriver());
+        LoginPage loginPage = new LoginPage(webDriverInstance.getDriver());
         Assert.assertTrue(loginPage.loginOperation());
     }
 
@@ -47,7 +47,7 @@ public class EcommerceTest {
 
     @Test(priority = 2, dependsOnMethods = {"verifyLoginOperation"},groups = "E2EScenario", dataProvider = "productdata")
     public void addProductsToCart(String product1, String product2) {
-        Products addProducts = new Products(driverInstance.getDriver());
+        Products addProducts = new Products(webDriverInstance.getDriver());
        // List<String> products = List.of("ADIDAS ORIGINAL", "iphone 13 pro");
         List<String> products = List.of(product1,product2);
         Assert.assertEquals(addProducts.addProductsToCart(products),products.size());
@@ -55,7 +55,7 @@ public class EcommerceTest {
 
     @Test(priority = 3, dependsOnMethods = {"verifyLoginOperation","addProductsToCart"},groups = "E2EScenario")
     public void verifyCartAndCheckout(){
-        Cart cart = new Cart(driverInstance.getDriver());
+        Cart cart = new Cart(webDriverInstance.getDriver());
         List<String> products = List.of("ADIDAS ORIGINAL", "iphone 13 pro");
         Assert.assertTrue(cart.verifyCartAndCheckOut(products));
     }
@@ -67,12 +67,14 @@ public class EcommerceTest {
 
     @Test(priority = 4,groups = "E2EScenario",dataProvider = "locationdata")
     public void placeOrder(String location){
-        Payments paymentPage = new Payments(driverInstance.getDriver());
+        Payments paymentPage = new Payments(webDriverInstance.getDriver());
         Assert.assertTrue(paymentPage.makePaymentAndPlaceOrder(location));
     }
 
     @AfterClass(alwaysRun = true)
     public void tearDown() {
-        driverInstance.quitWebDriverInstance();
+        webDriverInstance.quitWebDriverInstance();
     }
 }
+
+
