@@ -20,20 +20,25 @@ public class EcommerceTest {
         driverInstance = new WebDriverInstance();
     }
 
+    @Test(enabled = false)
+    public void test(){
+        // dummy test shouldn't run.
+    }
+
     @Test(priority = 1)
     public void verifyLoginOperation() {
         LoginPage loginPage = new LoginPage(driverInstance.getDriver());
         Assert.assertTrue(loginPage.loginOperation());
     }
 
-    @Test(priority = 2)
+    @Test(priority = 2, dependsOnMethods = {"verifyLoginOperation"})
     public void addProductsToCart() {
         Products addProducts = new Products(driverInstance.getDriver());
         List<String> products = List.of("ADIDAS ORIGINAL", "iphone 13 pro");
         Assert.assertEquals(addProducts.addProductsToCart(products),products.size());
     }
 
-    @Test(priority = 3)
+    @Test(priority = 3, dependsOnMethods = {"verifyLoginOperation","addProductsToCart"})
     public void verifyCartAndCheckout(){
         Cart cart = new Cart(driverInstance.getDriver());
         List<String> products = List.of("ADIDAS ORIGINAL", "iphone 13 pro");

@@ -1,5 +1,6 @@
 package utilities;
 
+import org.apache.commons.exec.environment.EnvironmentUtils;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -9,8 +10,10 @@ import java.time.Duration;
 
 public class SeleniumUtils {
     protected final WebDriver driver;
+    protected EnvProperties envProp;
     public SeleniumUtils(WebDriver driver){
         this.driver = driver;
+        this.envProp = new EnvProperties();
     }
 
     public WebElement waitForElementToBeVisible(WebElement element){

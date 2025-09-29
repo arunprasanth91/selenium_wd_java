@@ -1,5 +1,6 @@
 package pages;
 
+import org.apache.commons.exec.environment.EnvironmentUtils;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
@@ -8,10 +9,12 @@ import utilities.SeleniumUtils;
 
 public class LoginPage extends SeleniumUtils{
 
+
     public LoginPage(WebDriver driver) {
         super(driver);
         // Page factory has to be initialized
         PageFactory.initElements(driver, this);
+
     }
     // Page Factory
     /* Below is equivalent to
@@ -34,9 +37,9 @@ public class LoginPage extends SeleniumUtils{
     // Actions are methods
 
     public boolean loginOperation() {
-        this.driver.get("https://rahulshettyacademy.com/client/");
-        userEmail.sendKeys("seleniumpractice@wd.com");
-        userPassword.sendKeys("Password@123");
+        this.driver.get(envProp.prop.getProperty("ecommerce_URL"));
+        userEmail.sendKeys(envProp.prop.getProperty("ecommerce_username"));
+        userPassword.sendKeys(envProp.prop.getProperty("ecommerce_password"));
         loginBtn.click();
         WebElement pageTitleEle = waitForElementToBeVisible(pageTitle);
         String pageTitle = pageTitleEle.getText();
