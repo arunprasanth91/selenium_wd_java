@@ -1,25 +1,33 @@
 package base;
 
+import org.apache.commons.io.FileUtils;
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.remote.RemoteWebDriver;
+import utilities.EnvProperties;
+
+import java.io.File;
+import java.io.IOException;
 
 // Getting WebDriver instance using Singleton design pattern
 public class WebDriverInstance {
-    private final WebDriver driver;
+    private WebDriver driver;
     private static WebDriverInstance instance;
 
-    private WebDriverInstance(String browser) {
+    private WebDriverInstance() {
         BrowserInstanceFactory browserInstanceFactory = new BrowserInstanceFactory();
-        BrowserInstance browserInstance =  browserInstanceFactory.browserInstance(browser);
+        BrowserInstance browserInstance =  browserInstanceFactory.browserInstance();
         this.driver = browserInstance.getBrowser();
         this.driver.manage().window().maximize();
     }
 
-    public static WebDriverInstance returnWebDriverInstance(String browser){
+
+    public static WebDriverInstance returnWebDriverInstance(){
         if (instance == null) {
-            return instance = new WebDriverInstance(browser);
+            return instance = new WebDriverInstance();
         }else {
             return instance;
         }
@@ -34,14 +42,12 @@ public class WebDriverInstance {
             this.driver.quit();
         }
     }
-    
-
 }
 
 // Getting browser instance using Factory design pattern
 
 interface BrowserInstance {
-    public RemoteWebDriver getBrowser();
+    RemoteWebDriver getBrowser();
 }
 
 class ChromeBrowser implements BrowserInstance {
@@ -59,8 +65,8 @@ class EdgeBrowser implements BrowserInstance {
 }
 
 class BrowserInstanceFactory {
-
-    public BrowserInstance browserInstance(String browser) {
+    public BrowserInstance browserInstance() {
+        String browser = EnvProperties.load().getProperty("browser");
         if (browser.equalsIgnoreCase("chrome")) {
             return new ChromeBrowser();
         }

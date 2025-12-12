@@ -5,6 +5,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
+import utilities.EnvProperties;
 import utilities.SeleniumUtils;
 
 public class LoginPage extends SeleniumUtils{
@@ -37,9 +38,9 @@ public class LoginPage extends SeleniumUtils{
     // Actions are methods
 
     public boolean loginOperation() {
-        this.driver.get(envProp.prop.getProperty("ecommerce_URL"));
-        userEmail.sendKeys(envProp.prop.getProperty("ecommerce_username"));
-        userPassword.sendKeys(envProp.prop.getProperty("ecommerce_password"));
+        this.driver.get(EnvProperties.load().getProperty("ecommerce_URL"));
+        userEmail.sendKeys(EnvProperties.load().getProperty("ecommerce_username"));
+        userPassword.sendKeys(EnvProperties.load().getProperty("ecommerce_password"));
         loginBtn.click();
         WebElement pageTitleEle = waitForElementToBeVisible(pageTitle);
         String pageTitle = pageTitleEle.getText();

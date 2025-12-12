@@ -3,6 +3,7 @@ package org.ecommerce;
 
 import base.WebDriverInstance;
 import org.testng.Assert;
+import org.testng.IRetryAnalyzer;
 import org.testng.annotations.*;
 import org.testng.annotations.Test;
 import pages.Cart;
@@ -15,20 +16,15 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class EcommerceTest {
-    WebDriverInstance webDriverInstance;
+public class EcommerceTest extends BaseTest {
 
-    @BeforeClass(alwaysRun = true)
-    public void invokeDriverInstance() {
-        webDriverInstance = WebDriverInstance.returnWebDriverInstance("chrome");
-    }
 
     @Test(enabled = false)
     public void test(){
         // dummy test shouldn't run.
     }
 
-    @Test(priority = 1, groups = "E2EScenario")
+    @Test(priority = 1, groups = "E2EScenario", retryAnalyzer = RetryListener.class)
     public void verifyLoginOperation() {
         LoginPage loginPage = new LoginPage(webDriverInstance.getDriver());
         Assert.assertTrue(loginPage.loginOperation());

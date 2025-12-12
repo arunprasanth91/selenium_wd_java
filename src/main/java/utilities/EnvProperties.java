@@ -5,15 +5,15 @@ import java.io.IOException;
 import java.util.Properties;
 
 public class EnvProperties {
-    public Properties prop;
 
-    public EnvProperties(){
+    public static Properties load(){
+        Properties prop = new Properties();
         try{
-            prop = new Properties();
             FileInputStream fis = new FileInputStream("src/main/resources/globaldata.properties");
             prop.load(fis);
         }catch (IOException e){
             e.printStackTrace();
         }
+        return prop;
     }
 }
