@@ -9,5 +9,4 @@
 6. Global properties - using Env Properties class has ability to read any properties file 
 7. How to execute selected test - Using testng group concept configuring in the testng.xml, also we create profiles in pom file to run using the id
 8. How to handle flaky test - Implemented IRetryAnalyzer interface in the framework.
-9. 
 
