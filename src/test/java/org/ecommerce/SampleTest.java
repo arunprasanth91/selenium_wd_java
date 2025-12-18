@@ -5,12 +5,17 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
+import org.testng.annotations.DataProvider;
+import org.testng.annotations.Test;
+import utilities.ExcelUtils;
 
+import javax.xml.validation.Validator;
+import java.io.File;
 import java.time.Duration;
-import java.util.List;
+import java.util.*;
 
-public class Test {
-    public static void main(String[] args) throws InterruptedException {
+public class SampleTest {
+   /* public static void main(String[] args) throws InterruptedException {
         WebDriver driver = new ChromeDriver();
         driver.manage().window().maximize();
         try {
@@ -61,4 +66,21 @@ public class Test {
         }
 
     }
+    */
+
+
+    @Test(dataProvider = "excelData")
+    public void getExcelData(List<String> data){
+        System.out.println(String.format("username is %s, password is %s, productname is %s",data.get(0),data.get(1),data.get(2)));
+    }
+
+
+        @DataProvider(name="excelData")
+        public Object[] getExcelData(){
+            ExcelUtils excelUtils = new ExcelUtils();
+            Map<Integer,List<String>> excelValues = excelUtils.readExcel(System.getProperty("user.dir")+ File.separator+"src/main/resources/exceldata.xlsx","data1");
+            return excelValues.values().toArray();
+        }
+
+
 }
