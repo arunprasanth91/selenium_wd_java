@@ -1,17 +1,11 @@
 package org.ecommerce;
 
 import org.openqa.selenium.*;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
-import org.testng.Assert;
 import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 import utilities.ExcelUtils;
 
-import javax.xml.validation.Validator;
 import java.io.File;
-import java.time.Duration;
 import java.util.*;
 
 public class SampleTest {
