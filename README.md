@@ -118,5 +118,204 @@ browser profiles
 
 
 
+Navigation & Session Management
+get(url) — Opens a specific URL in the browser.
+
+getCurrentUrl() — Returns the URL of the active page.
+
+getTitle() — Returns the title of the active page.
+
+getPageSource() — Retrieves the raw HTML source code of the current page.
+
+close() — Closes the active browser window.
+
+quit() — Closes all open windows and terminates the WebDriver session.
+
+getWindowHandle() — Retrieves the unique handle/ID of the current active window.
+
+getWindowHandles() — Retrieves a set of handles/IDs for all open windows.
+
+navigate().to(url) — Navigates to a new web page using the browser's navigation interface.
+
+navigate().back() — Moves one step backward in the browser history.
+
+navigate().forward() — Moves one step forward in the browser history.
+
+navigate().refresh() — Reloads the current page.
+
+manage().window().maximize() — Maximizes the browser window to fit the screen.
+
+manage().window().minimize() — Minimizes the browser window to the taskbar.
+
+manage().window().fullscreen() — Toggles the browser into full-screen view mode.
+
+manage().window().getSize() — Retrieves the current window dimensions in pixels (width and height).
+
+manage().window().setSize() — Resizes the browser window to specific pixel dimensions.
+
+manage().window().getPosition() — Fetches the current X and Y screen coordinates of the browser window.
+
+manage().window().setPosition() — Moves the browser window to a specified X and Y screen coordinate point.
+
+
+Element Location & Identification
+findElement(By.id()) — Locates a single element by its ID attribute.
+
+findElements(By.id()) — Locates multiple elements matching an ID attribute.
+
+findElement(By.name()) — Locates an element by its name attribute.
+
+findElement(By.className()) — Locates an element using its CSS class name.
+
+findElement(By.tagName()) — Locates an element by its HTML tag name.
+
+findElement(By.linkText()) — Locates an anchor link using its exact text content.
+
+findElement(By.partialLinkText()) — Locates an anchor link using a portion of its text content.
+
+findElement(By.cssSelector()) — Locates an element using a CSS selector expression.
+
+findElement(By.xpath()) — Locates an element using an XPath expression.
+
+RelativeLocator.with(tagName).above() — Finds an element positioned above a reference element.
+
+RelativeLocator.with(tagName).below() — Finds an element positioned below a reference element.
+
+RelativeLocator.with(tagName).toLeftOf() — Finds an element positioned to the left of a reference element.
+
+RelativeLocator.with(tagName).toRightOf() — Finds an element positioned to the right of a reference element.
+
+RelativeLocator.with(tagName).near() — Finds an element positioned near a target reference element.
+
+Element Interaction Methods
+click() — Simulates a mouse click on a target web element.
+
+sendKeys() — Types text or sends keystrokes into an input or textarea element.
+
+clear() — Erases the existing contents of an input field.
+
+submit() — Submits a parent form element to the server.
+
+getText() — Extracts the inner text content of an element.
+
+getAttribute() — Fetches the value of a specified HTML attribute.
+
+getDomAttribute() — Fetches a property value directly from the live DOM.
+
+getDomProperty() — Fetches the underlying JavaScript object property.
+
+getCssValue() — Retrieves the computed CSS styling property value for an element.
+
+isDisplayed() — Checks whether an element is currently visible on the web page.
+
+isEnabled() — Checks whether a form element is active and enabled.
+
+isSelected() — Checks whether a checkbox, radio button, or select option is currently selected or checked.
+
+getRect() — Obtains a combined record of the element's dimensions and screen coordinates.
+
+getScreenshotAs() — Captures a PNG image of a specific element and saves it.
+
+
+Advanced User Actions (Action API)
+moveToElement() — Hovers the mouse cursor over a target element.
+
+clickAndHold() — Presses and holds down the left mouse button on an element.
+
+release() — Releases a previously held mouse button.
+
+contextClick() — Performs a right-click action on an element.
+
+doubleClick() — Performs a double-click action on an element.
+
+dragAndDrop() — Drags an element and drops it onto a target location.
+
+dragAndDropBy() — Drags an element by specific X and Y pixel offset amounts.
+
+keyDown() — Simulates holding down a modifier keyboard key (such as Shift or Ctrl).
+
+keyUp() — Simulates releasing a modifier keyboard key.
+
+pause() — Inserts a fixed delay duration inside a sequence of actions.
+
+scrollByAmount() — Scrolls the window horizontally and vertically by specific pixel deltas.
+
+scrollToElement() — Scrolls the view until the specified element becomes visible.
+
+Frame, Alert & Pop-up Handling
+switchTo().frame(index) — Switches the driver context to a sub-frame using its numerical index.
+
+switchTo().frame(nameOrId) — Switches the context to a frame using its string ID or name attribute.
+
+switchTo().frame(element) — Switches the context using a WebElement reference pointing to the frame.
+
+switchTo().parentFrame() — Returns the driver context back to the immediate parent frame level.
+
+switchTo().defaultContent() — Returns the context all the way back to the top-level main document.
+
+switchTo().alert().text() — Reads the text message displayed inside an active alert dialog.
+
+switchTo().alert().accept() — Clicks the OK or Accept button on a JavaScript alert.
+
+switchTo().alert().dismiss() — Clicks the Cancel or Dismiss button on an alert.
+
+switchTo().alert().sendKeys() — Inputs text into an interactive prompt alert box.
+
+switchTo().newWindow(WindowType.TAB) — Opens and switches the driver focus to a fresh browser tab.
+
+switchTo().newWindow(WindowType.WINDOW) — Opens and switches the driver focus to a fresh browser window.
+
+Waiting & Synchronization Strategies
+manage().timeouts().implicitlyWait() — Sets a global polling duration for the driver to wait when locating elements.
+
+manage().timeouts().pageLoadTimeout() — Sets the maximum time limit allowed for a web page to finish loading.
+
+manage().timeouts().scriptTimeout() — Sets the maximum time limit allowed for asynchronous scripts to execute.
+
+WebDriverWait — An explicit wait conditional builder class used to pause execution until a specific condition is met.
+
+ExpectedConditions.elementToBeClickable() — A wait condition that checks whether an element is visible and enabled so it can be clicked.
+
+ExpectedConditions.visibilityOfElementLocated() — A wait condition that verifies an element is present in the DOM and visible on the page.
+
+ExpectedConditions.presenceOfElementLocated() — A wait condition that checks whether an element is present anywhere in the DOM structure.
+
+ExpectedConditions.alertIsPresent() — A wait condition that pauses execution until a JavaScript pop-up alert appears.
+
+ExpectedConditions.titleContains() — A wait condition that checks whether the browser window title contains specific text.
+
+Browser Configuration & Options
+ChromeOptions / FirefoxOptions — Specialized browser customization profile classes used to configure driver settings.
+
+addArguments("--headless") — Runs the browser in the background without launching graphical UI windows.
+
+addArguments("--start-maximized") — Forces the browser to start up in a maximized state.
+
+addArguments("--incognito") — Triggers a private browsing session container.
+
+addArguments("--disable-infobars") — Hides browser automation warning banners or notification bars.
+
+setProxy() — Routes all browser network traffic through a custom proxy server.
+
+setAcceptInsecureCerts() — Automatically bypasses untrusted SSL security warnings and invalid certificate errors.
+
+setExperimentalOption() — Modifies low-level browser developer preferences and experimental flags.
+
+addExtensions() — Loads custom packed or unpacked browser extension files (.crx or .xpi) at startup.
+
+setDownloadDirectory() — Programmatically overrides and redirects the default file saving path for downloads.
+
+
+
+
+Limitation of Selenium 4
+Limited desktop app support
+Limited Mobile testing support
+No builtin reporting tool
+Handling dynamic elements
+Performance Limitation - when running on parallel across multiple devices
+Limited support for touch enabled devices
+Cross browser compatibility - selenium supports multiple browser, but consistent behaviors across different version can sometimes be tricky.
+
 
 
