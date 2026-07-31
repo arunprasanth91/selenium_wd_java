@@ -312,10 +312,52 @@ Limitation of Selenium 4
 Limited desktop app support
 Limited Mobile testing support
 No builtin reporting tool
-Handling dynamic elements
 Performance Limitation - when running on parallel across multiple devices
 Limited support for touch enabled devices
 Cross browser compatibility - selenium supports multiple browser, but consistent behaviors across different version can sometimes be tricky.
+
+
+TestNG - testing framework 
+
+1. Annotations - BeforeSuite(), AfterSuite(), BeforeClass(), AfterClass(), BeforeTest(), AfterTest(), Test()
+2. TestNG Asserts : Hard Assert - Assert.assertEquals() // if there are failures and then test is aborted.
+                Soft Assert - SoftAssert sa = new SoftAssert(); If a certain test fails, SoftAssert will still continue with other tests.
+                               sa.assertAll();
+3. Dependent Test - @Test(dependesOnMethod = "testname", alwaysRun=true)
+4. Disabling a test - @Test(enabled=false)
+5. Timeout a test - @Test(timeout=3000)
+6. priority - @Test(priority=0..10)
+7. TestNG groups - @Test(group = "A")
+            In testNG.xml
+            <suite>
+            <test>
+            <groups>
+            <define name = "regression">
+            <include name = "test1"/>
+            <include name = "test2"/>
+            </define>
+            <run>
+            <include name = "regression"/>
+            </run>
+            </groups>
+            </test>
+            </suite>
+8. Parameters -    @Test
+                   @Parameters({"response"})
+                 public void testMethod1(String response) throws InterruptedException {
+                 String[] stringArray = response.split(",");
+                    } 
+9. Parallel execution - 	<suite name="Parallel TestSuite" parallel="methods" thread-count="2">
+10. Data providers - 	@DataProvider(name = "inputs")
+                         public object[][] data(){
+                          return data;
+                          }
+                      @Test(dataProvider = inputs, dataProviderClass = data.class)
+11. Listeners - ITestListener, ISuiteListener, IInvokedMethodListener, IRetryAnalyzer
+
+
+            
+
 
 
 
