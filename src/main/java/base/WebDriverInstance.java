@@ -18,10 +18,15 @@ public class WebDriverInstance {
     private static WebDriverInstance instance;
 
     private WebDriverInstance() {
-        BrowserInstanceFactory browserInstanceFactory = new BrowserInstanceFactory();
-        BrowserInstance browserInstance =  browserInstanceFactory.browserInstance();
-        this.driver = browserInstance.getBrowser();
-        this.driver.manage().window().maximize();
+        if (instance != null){
+            throw new RuntimeException("WebDriver instance already exists");
+        }else {
+            BrowserInstanceFactory browserInstanceFactory = new BrowserInstanceFactory();
+            BrowserInstance browserInstance =  browserInstanceFactory.browserInstance();
+            this.driver = browserInstance.getBrowser();
+            this.driver.manage().window().maximize();
+        }
+
     }
 
 

@@ -356,6 +356,40 @@ TestNG - testing framework
 11. Listeners - ITestListener, ISuiteListener, IInvokedMethodListener, IRetryAnalyzer
 
 
+Maven profiles - set of configuration values used to customize, set or override default in a Maven build process.
+switch envs
+customize dependencies
+vary test execution
+platform adaption
+<profiles>
+<!-- Production Profile -->
+<profile>
+<id>production</id>
+<properties>
+<db.url>jdbc:mysql://prod-server:3306/live_db</db.url>
+</properties>
+</profile>
+
+    <!-- Testing Profile -->
+    <profile>
+      <id>testing</id>
+      <properties>
+        <db.url>jdbc:mysql://test-server:3306/test_db</db.url>
+      </properties>
+    </profile>
+  </profiles>
+
+mvn clean package -Pproduction
+
+maven-surefire-plugin - used to run unit test, if a test fails it will abort the maven lifecycle ex: mvn clean test -Denv="uat"
+maven-failsafe-plugin - If there are external systems associated with the test like (DB or SFTP connection), this will continue the execution even if 
+                        there are failures and once the run is completed it will fail the build.
+maven-assembly-plugin - used to create jar with dependencies 
+maven-shade-plugin - same like above with better handling of merging dependencies and resolving class name conflicts.
+
+
+
+
             
 
 
