@@ -63,7 +63,7 @@ public class SampleTest {
     */
 
 
-    @Test(dataProvider = "excelData")
+    @Test(dataProvider = "excelData", dataProviderClass = ExcelUtils.class)
     public void getExcelData(List<String> data){
         System.out.println(String.format("username is %s, password is %s, productname is %s",data.get(0),data.get(1),data.get(2)));
     }

@@ -1,6 +1,5 @@
 package utilities;
 
-import base.WebDriverInstance;
 import org.apache.commons.exec.environment.EnvironmentUtils;
 import org.apache.commons.io.FileUtils;
 import org.openqa.selenium.OutputType;

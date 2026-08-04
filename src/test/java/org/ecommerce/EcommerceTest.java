@@ -1,7 +1,5 @@
 package org.ecommerce;
 
-
-import base.WebDriverInstance;
 import org.testng.Assert;
 import org.testng.IRetryAnalyzer;
 import org.testng.annotations.*;
@@ -26,7 +24,7 @@ public class EcommerceTest extends BaseTest {
 
     @Test(priority = 1, groups = "E2EScenario", retryAnalyzer = RetryListener.class)
     public void verifyLoginOperation() {
-        LoginPage loginPage = new LoginPage(webDriverInstance.getDriver());
+        LoginPage loginPage = new LoginPage(driver);
         Assert.assertTrue(loginPage.loginOperation());
     }
 
@@ -43,7 +41,7 @@ public class EcommerceTest extends BaseTest {
 
     @Test(priority = 2, dependsOnMethods = {"verifyLoginOperation"},groups = "E2EScenario", dataProvider = "productdata")
     public void addProductsToCart(String product1, String product2) {
-        Products addProducts = new Products(webDriverInstance.getDriver());
+        Products addProducts = new Products(driver);
        // List<String> products = List.of("ADIDAS ORIGINAL", "iphone 13 pro");
         List<String> products = List.of(product1,product2);
         Assert.assertEquals(addProducts.addProductsToCart(products),products.size());
@@ -51,7 +49,7 @@ public class EcommerceTest extends BaseTest {
 
     @Test(priority = 3, dependsOnMethods = {"verifyLoginOperation","addProductsToCart"},groups = "E2EScenario")
     public void verifyCartAndCheckout(){
-        Cart cart = new Cart(webDriverInstance.getDriver());
+        Cart cart = new Cart(driver);
         List<String> products = List.of("ADIDAS ORIGINAL", "iphone 13 pro");
         Assert.assertTrue(cart.verifyCartAndCheckOut(products));
     }
@@ -63,13 +61,13 @@ public class EcommerceTest extends BaseTest {
 
     @Test(priority = 4,groups = "E2EScenario",dataProvider = "locationdata")
     public void placeOrder(String location){
-        Payments paymentPage = new Payments(webDriverInstance.getDriver());
+        Payments paymentPage = new Payments(driver);
         Assert.assertTrue(paymentPage.makePaymentAndPlaceOrder(location));
     }
 
     @AfterClass(alwaysRun = true)
     public void tearDown() {
-        webDriverInstance.quitWebDriverInstance();
+        webDriverManager.quitDriver();
     }
 }
 
