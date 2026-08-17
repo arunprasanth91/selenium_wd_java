@@ -33,7 +33,8 @@ public class EcommerceTest extends BaseTest {
         return new String[][] {{"ADIDAS ORIGINAL","iphone 13 pro"}, {"iphone 13 pro", "ZARA COAT 3"}};
     }
 
-    @DataProvider(name="productdatafromjson")
+    // required for parallel tests.
+    @DataProvider(name="productdatafromjson", parallel = true)
     public Object[][] productDataJson(){
         List<HashMap<String,String>> products = EcommerceUtils.readJsonData("src/main/resources/products.json");
         return new Object[][] {{products.get(0)},{products.get(1)}};

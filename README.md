@@ -4,7 +4,7 @@ Selenium Architecture - When a client code is executed A HTTP request/response s
 real browser via HTTP server. HTTP server controls what needs to be executed and the response received from browser is sent to browser driver and to client code.
 
 Selenium3 - Between Client code and browser driver JSON wire protocol which used to encode/decode the request/response and there was no direct communication.
-Selenium4 - JSON wire protocol is replaced by World Wide Web Consortium (W3C) making communication between client and browser driver direct and faster.
+Selenium4 - JSON wire protocol is replaced by World Wide Web Consortium (W3C) making communication between client and browser driver direct, faster and reliable.
 All modern browsers natively supports W3C protocol ensuring consistent behavior.
 
 Classes Implementing WebDriver interface
@@ -386,6 +386,51 @@ maven-failsafe-plugin - If there are external systems associated with the test l
                         there are failures and once the run is completed it will fail the build.
 maven-assembly-plugin - used to create jar with dependencies 
 maven-shade-plugin - same like above with better handling of merging dependencies and resolving class name conflicts.
+
+
+selenium4 has native support for shadow DOM
+SearchContext outerHost = webElement.getShadowRoot();
+SearchContext innerHost = outerHost.findElement("#innerDOM").getShadowRoot();
+innerHost.getShadowRoot().findElement("#element").click();
+
+FluentWait with custom wait condition 
+WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30000));
+Wait<WebDriver> fluent_wait = new FluentWait <> (driver)
+.pollingEvery(5).ignoring(NoSuchElementException.class).ignoring(NoAlertPresentException.class)
+.ignoring(TimeoutException.class).withMessage("Couldn't find the element in the DOM in the specified time frame")
+
+Using Devtools to mock api response 
+
+ChromeDriver driver = new ChromeDriver();
+DevTools devTools = driver.getDevTools();
+devTools.createSession();
+
+import org.openqa.selenium.devtools.NetworkInterceptor;
+import org.openqa.selenium.remote.http.Contents;
+import org.openqa.selenium.remote.http.HttpResponse;
+import org.openqa.selenium.remote.http.Route;
+
+// Define the route and the mocked response
+Route apiMock = Route.matching(req -> req.getUri().contains("/api/user/profile"))
+.to(() -> req -> new HttpResponse()
+.setStatus(200)
+.addHeader("Content-Type", "application/json")
+.setContent(Contents.utf8String("{\"name\": \"Mocked User\", \"role\": \"Admin\"}")));
+
+// Initialize the NetworkInterceptor with the route configuration
+try (NetworkInterceptor interceptor = new NetworkInterceptor(driver, apiMock)) {
+// When this URL triggers the API call, the browser receives your mocked JSON string
+driver.get("https://example.com");
+}
+
+
+Selenium's native .click() mimics a real user by interacting with the browser's graphics pipeline. 
+It fails if the element is not strictly visible, clickable, or accessible in the viewport.
+JavaScriptExecutor's arguments[0].click() bypasses the UI layer entirely.
+It triggers the click event directly on the DOM element.
+
+
+
 
 
 
